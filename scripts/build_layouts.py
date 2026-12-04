@@ -5,8 +5,35 @@ import os,sys
 if os.environ.get('PYTHONHASHSEED')!='0':   # Louvain do networkx depende da ordem de hash dos conjuntos: fixa para reproduzir a mesma figura
     os.environ['PYTHONHASHSEED']='0'; os.execv(sys.executable,[sys.executable]+sys.argv)
 import json,collections,sys
+import numpy as np
 import networkx as nx
 from redes.viz import similitude as sim
+
+def redistribuir(pos,esc_bloco=1.25,it=600):
+    ks=list(pos)
+    cs={}
+    for k in ks: cs.setdefault(pos[k]['com'],[]).append(k)
+    gx=np.mean([pos[k]['x'] for k in ks]); gy=np.mean([pos[k]['y'] for k in ks])
+    for c,m in cs.items():
+        cx=np.mean([pos[k]['x'] for k in m]); cy=np.mean([pos[k]['y'] for k in m])
+        nx_,ny_=gx+(cx-gx)*esc_bloco,gy+(cy-gy)*esc_bloco
+        for k in m: pos[k]['x']+=nx_-cx; pos[k]['y']+=ny_-cy
+    hw={k:max(pos[k]['tw']*0.5,pos[k]['r']*1.7+8)+8 for k in ks}
+    hh={k:max(pos[k]['fs']*0.95,pos[k]['r']*1.7+6)+4 for k in ks}
+    for _ in range(it):
+        mov=False
+        for a in range(len(ks)):
+            for b in range(a+1,len(ks)):
+                i,j=ks[a],ks[b]
+                dx=pos[j]['x']-pos[i]['x']; dy=pos[j]['y']-pos[i]['y']
+                ox=hw[i]+hw[j]-abs(dx); oy=hh[i]+hh[j]-abs(dy)
+                if ox>0 and oy>0:
+                    mov=True
+                    if oy<=ox*0.6 or ox<=0:
+                        s_=(1 if dy>=0 else -1)*(oy/2+0.5); pos[i]['y']-=s_; pos[j]['y']+=s_
+                    else:
+                        s_=(1 if dx>=0 else -1)*(ox/2+0.5)*0.6; pos[i]['x']-=s_; pos[j]['x']+=s_
+        if not mov: break
 D=json.load(open('rede_data.json'))
 nodes={n[0]:n for n in D['nodes']}
 def layout_for(gmin,syn,cls=None,ego=None):
@@ -36,6 +63,7 @@ def layout_for(gmin,syn,cls=None,ego=None):
     infos=[dict(id=i,n=len(c),nome=', '.join(t if len(t)<=26 else t[:24]+'…' for t in sorted(c,key=lambda n:-H.degree(n,weight='weight'))[:3])) for i,c in enumerate(comms)]
     res=dict(formas=formas,arestas=arestas,comunidades=infos,n_resumos=50,idiomas_nas_formas=['pt'],n_extras=0,parametros={})
     pos=sim.layout(res)
+    redistribuir(pos)
     out={inv[i]:[round(d['x'],1),round(d['y'],1),round(d['r'],2),round(d['fs'],2),round(d['tw'],1),d['com'],d['txt']] for i,d in pos.items()}
     return dict(pos=out,com=[c['nome'] for c in infos])
 L={}
