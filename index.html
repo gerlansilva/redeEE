@@ -66,8 +66,8 @@ a.nb{cursor:pointer;color:var(--ex);text-decoration:underline}
 </div>
 <script>
 (async function(){
-const D=await (await fetch('rede_data.json')).json();
-const LAY=await (await fetch('layouts.json')).json();
+const D=await (await fetch('rede_data.json?v=cc9dfde')).json();
+const LAY=await (await fetch('layouts.json?v=cc9dfde')).json();
 const TYPES={pessoa:'pessoa',instituicao:'instituição',evento:'evento',grupo:'grupo',documento:'documento',marco:'marco',periodico:'periódico',programa:'programa'};
 const REL=s=>s.replace(/_/g,' ');
 const nodes=D.nodes.map((n,i)=>({i,id:n[0],type:n[1],ctx:n[2],city:n[3],note:n[4],deg:n[5],syn:!!n[6],br:n[2]==='Brasil',vis:false}));
