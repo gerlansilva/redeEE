@@ -68,8 +68,8 @@ a.nb{cursor:pointer;color:var(--ex);text-decoration:underline}
 </div>
 <script>
 (async function(){
-const D=await (await fetch('rede_data.json?v=web10')).json();
-const LAY=await (await fetch('layouts.json?v=web10')).json();
+const D=await (await fetch('rede_data.json?v=web11')).json();
+const LAY=await (await fetch('layouts.json?v=web11')).json();
 const TYPES={pessoa:'pessoa',instituicao:'instituição',evento:'evento',grupo:'grupo',documento:'documento',marco:'marco',periodico:'periódico',programa:'programa'};
 const REL=s=>s.replace(/_/g,' ');
 const nodes=D.nodes.map((n,i)=>({i,id:n[0],type:n[1],ctx:n[2],city:n[3],note:n[4],deg:n[5],syn:!!n[6],br:n[2]==='Brasil',vis:false}));
@@ -139,7 +139,7 @@ function relaxPx(){
 }
 function fit(){
  if(!vn.length){draw();return}
- if(vn.length>1&&!S.ego)relaxPx();
+ if(vn.length>1&&vn.length<=130&&!S.ego)relaxPx();
  extents();draw();
 }
 const COL={P:'#7a3fc4',EE:'#8d99b3',BB:'#e19a77'};
@@ -149,7 +149,8 @@ const hexa=(c,a)=>{const v=parseInt(c.slice(1),16);return `rgba(${v>>16},${v>>8&
 function legendUpdate(){
  const el=document.getElementById('legend');if(!el.dataset.orig)el.dataset.orig=el.innerHTML;
  if(S.est!=='bloco'){el.innerHTML=el.dataset.orig;return}
- const rows=hulls.slice().sort((a,b)=>a.c-b.c).map(h=>`<div><span class="dot" style="background:${TINTA[h.c%TINTA.length]}"></span>Bloco ${h.c+1}: ${esc(h.name)} (${h.ns.length})</div>`).join('');
+ const tot=hulls.length,top=hulls.slice().sort((a,b)=>b.ns.length-a.ns.length).slice(0,8).sort((a,b)=>a.c-b.c);
+ const rows=top.map(h=>`<div><span class="dot" style="background:${TINTA[h.c%TINTA.length]}"></span>Bloco ${h.c+1}: ${esc(h.name)} (${h.ns.length})</div>`).join('')+(tot>top.length?`<div class="mut">… e mais ${tot-top.length} blocos menores</div>`:'');
  el.innerHTML=rows+`<div class="mut" style="margin-top:3px"><span class="sw" style="border-color:#8c8c8c;opacity:.6;width:16px"></span>entre blocos &nbsp; <span class="sw" style="border-color:#497ac3;width:16px"></span>no bloco · tamanho = nº de vizinhos</div>`;
 }
 function sx(x){return x*view.k+view.x}function sy(y){return y*view.k+view.y}
@@ -163,7 +164,7 @@ function draw(){
  for(const p of pairs){
   const dim=fs&&!(p.a===F||p.b===F);
   ctx.beginPath();ctx.moveTo(sx(p.a.x),sy(p.a.y));ctx.lineTo(sx(p.b.x),sy(p.b.y));
-  if(B){const same=p.a.com===p.b.com;ctx.strokeStyle=same?TINTA[p.a.com%TINTA.length]:'#8c8c8c';ctx.globalAlpha=dim?.05:(same?.45:.28);ctx.lineWidth=Math.max(.7,(.9+Math.log2(p.cl.length)*.7))*(S.selEdge===p?2.5:1)}
+  if(B){const same=p.a.com===p.b.com;ctx.strokeStyle=same?TINTA[p.a.com%TINTA.length]:'#8c8c8c';ctx.globalAlpha=(dim?.05:(same?.45:.28))*(vn.length>150?.55:1);ctx.lineWidth=Math.max(.7,(.9+Math.log2(p.cl.length)*.7))*(S.selEdge===p?2.5:1)}
   else{ctx.strokeStyle=COL[p.cls];ctx.globalAlpha=dim?.07:(p.cls==='P'?.9:.55);ctx.lineWidth=Math.max(.8,(p.cls==='P'?1.8:1)*(1+Math.log2(p.cl.length)*.5))*(S.selEdge===p?2:1)}
   ctx.setLineDash(p.unc?[6,4]:[]);ctx.stroke();
  }
