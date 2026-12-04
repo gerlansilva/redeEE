@@ -41,13 +41,42 @@ res=dict(formas=formas,arestas=arestas,comunidades=[],n_resumos=0,idiomas_nas_fo
 pos=similitude.layout(res)          # x,y,r,fs,tw,txt,com por nó
 for v in pos.values(): v['x']*=0.95; v['y']*=0.95
 
+# ---- redistribuição: afasta os blocos e remove sobreposição de círculos e rótulos ----
+def redistribuir(pos,esc_bloco=1.25,it=600):
+    ks=list(pos)
+    cs={}
+    for k in ks: cs.setdefault(pos[k]['com'],[]).append(k)
+    gx=np.mean([pos[k]['x'] for k in ks]); gy=np.mean([pos[k]['y'] for k in ks])
+    for c,m in cs.items():          # afasta cada bloco do centro geral (os blocos ficam mais distintos)
+        cx=np.mean([pos[k]['x'] for k in m]); cy=np.mean([pos[k]['y'] for k in m])
+        nx_,ny_=gx+(cx-gx)*esc_bloco,gy+(cy-gy)*esc_bloco
+        for k in m: pos[k]['x']+=nx_-cx; pos[k]['y']+=ny_-cy
+    hw={k:max(pos[k]['tw']*0.5,pos[k]['r']*1.7+8)+8 for k in ks}     # meia-largura reservada (rótulo)
+    hh={k:max(pos[k]['fs']*0.95,pos[k]['r']*1.7+6)+4 for k in ks}      # meia-altura reservada
+    for _ in range(it):
+        mov=False
+        for a in range(len(ks)):
+            for b in range(a+1,len(ks)):
+                i,j=ks[a],ks[b]
+                dx=pos[j]['x']-pos[i]['x']; dy=pos[j]['y']-pos[i]['y']
+                ox=hw[i]+hw[j]-abs(dx); oy=hh[i]+hh[j]-abs(dy)
+                if ox>0 and oy>0:
+                    mov=True
+                    if oy<=ox*0.6 or ox<=0:
+                        s_=(1 if dy>=0 else -1)*(oy/2+0.5); pos[i]['y']-=s_; pos[j]['y']+=s_
+                    else:
+                        s_=(1 if dx>=0 else -1)*(ox/2+0.5)*0.6; pos[i]['x']-=s_; pos[j]['x']+=s_
+        if not mov: break
+redistribuir(pos)
+
 # ---- estilo LitSpace (paleta "Tinta", áreas suaves, círculos 0,78, linhas finas, rótulos com contorno) ----
 TINTA=[(73,122,195),(209,159,37),(181,73,82),(23,193,179),(173,149,247),(139,136,22),(233,120,115),(145,90,150),(97,158,191),(44,120,101)]
 cor=lambda c:np.array(TINTA[c%len(TINTA)])/255
 ids_l=list(pos); X=np.array([[pos[i]['x'],pos[i]['y']] for i in ids_l])
 tw=np.array([pos[i]['tw']*0.65+pos[i]['r']*2 for i in ids_l])
 x0=(X[:,0]-tw).min()-40; x1=(X[:,0]+tw).max()+40; y0=X[:,1].min()-60; y1=X[:,1].max()+50
-NLEG=len(set(pos[i]['com'] for i in ids_l)); y0-=NLEG*26+16+40   # faixa livre no topo para a legenda
+RH=34
+NLEG=len(set(pos[i]['com'] for i in ids_l)); y0-=NLEG*RH+16+40   # faixa livre no topo para a legenda
 W=x1-x0; Hh=y1-y0
 S=1.0                                   # fator de escala dos símbolos (a figura é maior que a tela do programa)
 freq=np.array([pos[i]['freq'] for i in ids_l],float); nrm=np.sqrt((freq-freq.min())/max(freq.max()-freq.min(),1))
@@ -116,11 +145,11 @@ linhas=[f'Bloco {c+1}: {nomes[c]} ({cs[c]})' for c in sorted(cs)]
 fs=7.6
 tt=[fig.text(0,0,l,fontsize=fs,family=fam) for l in linhas]; fig.canvas.draw()
 lw=max(t.get_window_extent(rend).width for t in tt); [t.remove() for t in tt]
-tw_ax=lw*(W/(FW*DPI)); bw=tw_ax+46; bh=len(linhas)*26+16
+tw_ax=lw*(W/(FW*DPI)); bw=tw_ax+46; bh=len(linhas)*RH+16
 lx=x1-bw-10; ly=y0+14
 ax.add_patch(FancyBboxPatch((lx,ly),bw,bh,boxstyle='round,pad=0,rounding_size=10',facecolor=(1,1,1,0.95),edgecolor='#d0d5dd',lw=0.9,zorder=8))
 for k,c in enumerate(sorted(cs)):
-    cy=ly+8+13+k*26
+    cy=ly+8+RH/2+k*RH
     ax.add_patch(Circle((lx+16,cy),5.2,facecolor=cor(c),edgecolor='none',zorder=9))
     ax.text(lx+30,cy,linhas[k],fontsize=fs*(W/(FW*DPI))*0+fs,family=fam,color='#222',ha='left',va='center',zorder=9)
 
