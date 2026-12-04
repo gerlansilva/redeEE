@@ -22,7 +22,8 @@ input[type=number]{width:70px}
 #stats b{color:var(--ink)}
 #cv{position:relative;overflow:hidden;background:#fff}
 canvas{display:block;width:100%;height:100%;cursor:grab}
-#legend{position:absolute;left:12px;bottom:12px;max-width:620px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.7}
+#legend{position:absolute;right:12px;bottom:12px;width:300px;font-size:11px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;padding:5px 9px;line-height:1.45}
+#legend div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sw{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle;margin-right:6px}
 #side{border-left:1px solid var(--line);background:#fff;overflow:auto;padding:14px 16px}
@@ -49,7 +50,7 @@ a.nb{cursor:pointer;color:var(--ex);text-decoration:underline}
  <div class="grp"><label class="t">Anos:</label><input type="number" id="y0" value="1880" min="1800" max="2030" step="10"> a <input type="number" id="y1" value="2026" min="1800" max="2030" step="10">
   <label><input type="checkbox" id="undated" checked> incluir sem ano</label></div>
  <div class="grp"><label class="t">Mín. de ligações do nó:</label><input type="number" id="dg" value="3" min="1" max="40"></div>
- <div class="grp"><label><input type="checkbox" id="halo" checked> manchas dos blocos</label><label><input type="checkbox" id="unc"> só afirmadas</label><label><input type="checkbox" id="prob"> sem identificações prováveis</label><label><input type="checkbox" id="syn"> mostrar nós-síntese</label><button id="how">Como foi construída</button></div>
+ <div class="grp"><label><input type="checkbox" id="halo" checked> manchas dos blocos</label><label>Cores: <select id="est"><option value="bloco">por bloco (estilo da figura)</option><option value="ctx">Brasil / exterior</option></select></label><label><input type="checkbox" id="unc"> só afirmadas</label><label><input type="checkbox" id="prob"> sem identificações prováveis</label><label><input type="checkbox" id="syn"> mostrar nós-síntese</label><button id="how">Como foi construída</button></div>
  <div class="grp"><input type="text" id="q" placeholder="Buscar nó (ex.: Batanero)" list="dl"><datalist id="dl"></datalist></div>
  <div id="stats"></div>
 </header>
@@ -66,15 +67,15 @@ a.nb{cursor:pointer;color:var(--ex);text-decoration:underline}
 </div>
 <script>
 (async function(){
-const D=await (await fetch('rede_data.json?v=web2')).json();
-const LAY=await (await fetch('layouts.json?v=web2')).json();
+const D=await (await fetch('rede_data.json?v=web6')).json();
+const LAY=await (await fetch('layouts.json?v=web6')).json();
 const TYPES={pessoa:'pessoa',instituicao:'instituição',evento:'evento',grupo:'grupo',documento:'documento',marco:'marco',periodico:'periódico',programa:'programa'};
 const REL=s=>s.replace(/_/g,' ');
 const nodes=D.nodes.map((n,i)=>({i,id:n[0],type:n[1],ctx:n[2],city:n[3],note:n[4],deg:n[5],syn:!!n[6],br:n[2]==='Brasil',vis:false}));
 const byId=new Map(nodes.map(n=>[n.id,n]));
 const edges=D.edges.map((e,k)=>({k,s:byId.get(e[0]),t:byId.get(e[1]),rel:e[2],y:e[3],y2:e[4],unc:e[5],conf:e[6],cls:e[7],ev:e[8],doc:e[9],pg:e[10],prob:!!e[13],corr:e[14]}));
 const dl=document.getElementById('dl');[...nodes].sort((a,b)=>a.id.localeCompare(b.id)).forEach(n=>{const o=document.createElement('option');o.value=n.id;dl.appendChild(o)});
-const S={syn:false,prob:false,halo:true,cls:'all',y0:1880,y1:2026,undated:true,dg:3,unc:false,sel:null,selEdge:null,hover:null,ego:false};
+const S={syn:false,prob:false,halo:true,cls:'all',y0:1880,y1:2026,undated:true,dg:3,unc:false,est:'bloco',sel:null,selEdge:null,hover:null,ego:false};
 const PAL=['#3b3bf5','#12a35a','#7c4dff','#c2601b','#1d2b6b','#1a7f94','#9a6cf0','#5c7a14','#a31d52','#b08900','#0e7c66','#8a3ffc'];
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),side=document.getElementById('side'),tip=document.getElementById('tip');
 let W=0,H=0,DPR=window.devicePixelRatio||1,view={x:0,y:0,k:1};
@@ -101,7 +102,9 @@ function refilter(refit){
  vn=[...keep].filter(n=>adj.get(n).size>0||n===S.sel);
  vn.forEach(n=>{n.vis=true;const q=LK.pos[n.id];n.x=q[0];n.y=q[1];n.r=q[2];n.fs=q[3];n.tw=q[4];n.com=q[5];n.d=adj.get(n).size});
  const bc=new Map();vn.forEach(n=>{if(!bc.has(n.com))bc.set(n.com,[]);bc.get(n.com).push(n)});
- hulls=[...bc.entries()].map(([c,ns])=>{const pts=[];ns.forEach(n=>{pts.push([n.x-n.r-3,n.y-n.fs*.7],[n.x+n.r+4+n.tw,n.y-n.fs*.7],[n.x+n.r+4+n.tw,n.y+n.fs*.7],[n.x-n.r-3,n.y+n.fs*.7])});return {c,pts:hull(pts),name:LK.com[c]}});
+ hulls=[...bc.entries()].map(([c,ns])=>({c,ns,name:LK.com[c]}));
+ const dmin=Math.min(...vn.map(n=>n.d)),dmax=Math.max(...vn.map(n=>n.d));vn.forEach(n=>n.nrm=Math.sqrt((n.d-dmin)/Math.max(dmax-dmin,1)));
+ legendUpdate();
  stats();if(refit!==false)fit();else draw();
 }
 function stats(){
@@ -109,41 +112,57 @@ function stats(){
  document.getElementById('stats').innerHTML=`<b>${vn.length}</b> nós · <b>${m}</b> arestas (<b>${claims.size}</b> afirmações distintas) · <b>${p}</b> pontes <span style="opacity:.8">· corpus: 493 nós, 834 arestas, 120 pontes</span>`;
 }
 function fit(){
- if(!vn.length){draw();return}let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;vn.forEach(n=>{x0=Math.min(x0,n.x-n.r);x1=Math.max(x1,n.x+n.r+4+n.tw);y0=Math.min(y0,n.y-n.fs);y1=Math.max(y1,n.y+n.fs)});
- const pad=30,bot=135,k=Math.min((W-2*pad)/(x1-x0),(H-pad-bot)/(y1-y0),3);view.k=k;view.x=W/2-k*(x0+x1)/2;view.y=pad+(H-pad-bot)/2-k*(y0+y1)/2;draw();
+ if(!vn.length){draw();return}let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;vn.forEach(n=>{const hw=Math.max(n.tw/2,n.r*R1)+4;x0=Math.min(x0,n.x-hw);x1=Math.max(x1,n.x+hw);y0=Math.min(y0,n.y-n.fs);y1=Math.max(y1,n.y+n.fs)});
+ const pad=50,bot=40,k=Math.min((W-2*pad)/(x1-x0),(H-pad-bot)/(y1-y0),3);view.k=k;view.x=W/2-k*(x0+x1)/2;view.y=pad+(H-pad-bot)/2-k*(y0+y1)/2;draw();
 }
 const COL={P:'#7a3fc4',EE:'#8d99b3',BB:'#e19a77'};
+const R1=1.7;                                   // círculo desenhado = raio do layout × 1,7 (como na figura do capítulo)
+const TINTA=['#497ac3','#d19f25','#b54952','#17c1b3','#ad95f7','#8b8816','#e97873','#915a96','#619ebf','#2c7865'];
+const hexa=(c,a)=>{const v=parseInt(c.slice(1),16);return `rgba(${v>>16},${v>>8&255},${v&255},${a})`};
+function legendUpdate(){
+ const el=document.getElementById('legend');if(!el.dataset.orig)el.dataset.orig=el.innerHTML;
+ if(S.est!=='bloco'){el.innerHTML=el.dataset.orig;return}
+ const rows=hulls.slice().sort((a,b)=>a.c-b.c).map(h=>`<div><span class="dot" style="background:${TINTA[h.c%TINTA.length]}"></span>Bloco ${h.c+1}: ${esc(h.name)} (${h.ns.length})</div>`).join('');
+ el.innerHTML=rows+`<div class="mut" style="margin-top:3px"><span class="sw" style="border-color:#8c8c8c;opacity:.6;width:16px"></span>entre blocos &nbsp; <span class="sw" style="border-color:#497ac3;width:16px"></span>no bloco · tamanho = nº de vizinhos</div>`;
+}
 function sx(x){return x*view.k+view.x}function sy(y){return y*view.k+view.y}
 function focusSet(){const f=S.sel||S.hover;if(!f||!adj.has(f))return null;const s=new Set(adj.get(f));s.add(f);return s}
 function draw(){
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
- const fs=focusSet(),F=S.sel||S.hover,k=view.k;
- if(S.halo){for(const h of hulls){if(h.pts.length<3)continue;ctx.beginPath();h.pts.forEach((p,i)=>i?ctx.lineTo(sx(p[0]),sy(p[1])):ctx.moveTo(sx(p[0]),sy(p[1])));ctx.closePath();ctx.globalAlpha=.13;ctx.fillStyle=PAL[h.c%PAL.length];ctx.strokeStyle=PAL[h.c%PAL.length];ctx.lineWidth=40*k;ctx.lineJoin='round';ctx.fill();ctx.stroke()}ctx.globalAlpha=1}
+ const fs=focusSet(),F=S.sel||S.hover,k=view.k,B=S.est==='bloco';
+ if(S.halo){for(const h of hulls){if(h.ns.length<2)continue;
+   ctx.beginPath();for(const n of h.ns){const R=(n.r*R1+20+16*n.nrm)*k,x=sx(n.x),y=sy(n.y);ctx.moveTo(x+R,y);ctx.arc(x,y,R,0,6.2832)}
+   ctx.fillStyle=hexa(TINTA[h.c%TINTA.length],.11);ctx.fill()}}
  for(const p of pairs){
   const dim=fs&&!(p.a===F||p.b===F);
   ctx.beginPath();ctx.moveTo(sx(p.a.x),sy(p.a.y));ctx.lineTo(sx(p.b.x),sy(p.b.y));
-  ctx.strokeStyle=COL[p.cls];ctx.globalAlpha=dim?.07:(p.cls==='P'?.9:.55);ctx.lineWidth=Math.max(.8,(p.cls==='P'?1.8:1)*(1+Math.log2(p.cl.length)*.5))*(S.selEdge===p?2:1);
+  if(B){const same=p.a.com===p.b.com;ctx.strokeStyle=same?TINTA[p.a.com%TINTA.length]:'#8c8c8c';ctx.globalAlpha=dim?.05:(same?.45:.28);ctx.lineWidth=Math.max(.7,(.9+Math.log2(p.cl.length)*.7))*(S.selEdge===p?2.5:1)}
+  else{ctx.strokeStyle=COL[p.cls];ctx.globalAlpha=dim?.07:(p.cls==='P'?.9:.55);ctx.lineWidth=Math.max(.8,(p.cls==='P'?1.8:1)*(1+Math.log2(p.cl.length)*.5))*(S.selEdge===p?2:1)}
   ctx.setLineDash(p.unc?[6,4]:[]);ctx.stroke();
  }
  ctx.setLineDash([]);ctx.globalAlpha=1;
  for(const p of pairs){if(!p.conf)continue;if(fs&&!(p.a===F||p.b===F))continue;ctx.fillStyle='#c0261d';ctx.beginPath();ctx.arc((sx(p.a.x)+sx(p.b.x))/2,(sy(p.a.y)+sy(p.b.y))/2,2.8,0,6.3);ctx.fill()}
- for(const n of vn){
-  const dim=fs&&!fs.has(n);ctx.globalAlpha=dim?.18:1;const rr=n.r*k,cc=n.br?'#d9531e':'#2a78d6';
-  if(n.syn){ctx.fillStyle='#fff';ctx.fillRect(sx(n.x)-rr,sy(n.y)-rr,2*rr,2*rr);ctx.lineWidth=2.2;ctx.strokeStyle=n===S.sel?'#1f2a44':cc;ctx.strokeRect(sx(n.x)-rr,sy(n.y)-rr,2*rr,2*rr)}
-  else{ctx.beginPath();ctx.arc(sx(n.x),sy(n.y),rr,0,6.3);ctx.fillStyle=cc;ctx.fill();ctx.lineWidth=n===S.sel?3:1.5;ctx.strokeStyle=n===S.sel?'#1f2a44':'#fff';ctx.stroke()}
+ for(const n of [...vn].sort((a,b)=>b.d-a.d)){          // maiores atrás, menores por cima
+  const dim=fs&&!fs.has(n);const rr=n.r*R1*k,cc=B?TINTA[n.com%TINTA.length]:(n.br?'#d9531e':'#2a78d6');ctx.globalAlpha=dim?.15:(B?.78:1);
+  if(n.syn){ctx.globalAlpha=dim?.18:1;ctx.fillStyle='#fff';ctx.fillRect(sx(n.x)-rr,sy(n.y)-rr,2*rr,2*rr);ctx.lineWidth=2.2;ctx.strokeStyle=n===S.sel?'#1f2a44':cc;ctx.strokeRect(sx(n.x)-rr,sy(n.y)-rr,2*rr,2*rr)}
+  else{ctx.beginPath();ctx.arc(sx(n.x),sy(n.y),rr,0,6.3);ctx.fillStyle=cc;ctx.fill();ctx.globalAlpha=dim?.18:1;ctx.lineWidth=n===S.sel?3:(B?1:1.5);ctx.strokeStyle=n===S.sel?'#1f2a44':'#fff';ctx.stroke()}
  }
  ctx.globalAlpha=1;ctx.textBaseline='middle';ctx.lineJoin='round';
  const placed=[];const ord=[...vn].sort((x,y)=>((y===S.sel)-(x===S.sel))||((y===S.hover)-(x===S.hover))||(y.d-x.d));
  for(const n of ord){
-  const isF=fs&&fs.has(n);if(fs&&!isF)continue;const sz=Math.max(n.fs*k,n===S.sel?12:9);
-  ctx.font=(n===S.sel?'700 ':'500 ')+sz+'px Inter,Arial';const t=LK.pos[n.id][6];const w=ctx.measureText(t).width;
-  const x=sx(n.x)+n.r*k+4,y=sy(n.y),bx=[x-2,y-sz*.6,x+w+2,y+sz*.6];
-  if(placed.some(q=>!(bx[2]<q[0]||bx[0]>q[2]||bx[3]<q[1]||bx[1]>q[3])))continue;
+  const isF=fs&&fs.has(n);if(fs&&!isF)continue;const sz=Math.max(n.fs*k*1.12,n===S.sel?12:8);
   if(sx(n.x)<-50||sx(n.x)>W+50||sy(n.y)<-20||sy(n.y)>H+20)continue;
-  placed.push(bx);ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeText(t,x,y);ctx.fillStyle='#1f2a44';ctx.fillText(t,x,y);
+  ctx.font=(n===S.sel?'700 ':'500 ')+sz+'px Inter,Arial';const t=LK.pos[n.id][6];const w=ctx.measureText(t).width;const y=sy(n.y),rr=n.r*R1*k+4;
+  const opts=[[sx(n.x),'center'],[sx(n.x)+rr,'left'],[sx(n.x)-rr,'right']];
+  for(const [x,al] of opts){
+   const bx=al==='center'?[x-w/2-2,y-sz*.6,x+w/2+2,y+sz*.6]:al==='left'?[x-2,y-sz*.6,x+w+2,y+sz*.6]:[x-w-2,y-sz*.6,x+2,y+sz*.6];
+   if(placed.some(q=>!(bx[2]<q[0]||bx[0]>q[2]||bx[3]<q[1]||bx[1]>q[3])))continue;
+   placed.push(bx);ctx.textAlign=al;ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.strokeText(t,x,y);ctx.fillStyle='#111';ctx.fillText(t,x,y);break;
+  }
+  ctx.textAlign='left';
  }
 }
-function pick(mx,my){let best=null,bd=1e9;for(const n of vn){const r=Math.max(n.r*view.k,6)+3;const d=Math.hypot(sx(n.x)-mx,sy(n.y)-my);if(d<r&&d<bd){bd=d;best=n}}return best}
+function pick(mx,my){let best=null,bd=1e9;for(const n of vn){const r=Math.max(n.r*R1*view.k,6)+3;const d=Math.hypot(sx(n.x)-mx,sy(n.y)-my);if(d<r&&d<bd){bd=d;best=n}}return best}
 function pickPair(mx,my){let best=null,bd=6;for(const p of pairs){const x1=sx(p.a.x),y1=sy(p.a.y),x2=sx(p.b.x),y2=sy(p.b.y);const dx=x2-x1,dy=y2-y1;const L2=dx*dx+dy*dy||1;let u=((mx-x1)*dx+(my-y1)*dy)/L2;u=Math.max(0,Math.min(1,u));const d=Math.hypot(mx-(x1+u*dx),my-(y1+u*dy));if(d<bd){bd=d;best=p}}return best}
 let drag=null,moved=false;
 cv.addEventListener('mousedown',ev=>{const r=cv.getBoundingClientRect();drag={mx:ev.clientX-r.left,my:ev.clientY-r.top,vx:view.x,vy:view.y};moved=false;cv.style.cursor='grabbing'});
@@ -199,6 +218,7 @@ document.querySelectorAll('button[data-cls]').forEach(b=>b.onclick=()=>{document
 ['y0','y1'].forEach(id=>document.getElementById(id).onchange=e=>{S[id]=+e.target.value;refilter();S.sel?select(S.sel):home()});
 const bind=(id,key,inv)=>document.getElementById(id).onchange=e=>{S[key]=e.target.checked;refilter();if(key==='halo')return;S.sel?select(S.sel):home()};
 bind('undated','undated');bind('unc','unc');bind('prob','prob');bind('syn','syn');bind('halo','halo');
+document.getElementById('est').onchange=e=>{S.est=e.target.value;legendUpdate();draw()};
 document.getElementById('dg').onchange=e=>{S.dg=Math.max(1,+e.target.value||1);refilter();S.sel?select(S.sel):home()};
 document.getElementById('how').onclick=()=>{S.sel=null;S.selEdge=null;method()};
 document.getElementById('q').onchange=e=>{const n=byId.get(e.target.value)||nodes.find(n=>n.id.toLowerCase().includes(e.target.value.toLowerCase()));if(n){S.ego=true;S.sel=n;if(S.dg>1){S.dg=1;document.getElementById('dg').value=1}refilter();select(n)}};

@@ -10,26 +10,16 @@ import networkx as nx
 from redes.viz import similitude as sim
 
 import numpy as np
-def caixas(pos,ks):
-    """Caixa de cada nó como a página a desenha: círculo + rótulo à direita (x+r+4, largura tw)."""
-    X=np.array([[pos[k]['x'],pos[k]['y']] for k in ks],float)
-    r=np.array([pos[k]['r'] for k in ks]); tw=np.array([pos[k]['tw'] for k in ks]); fs=np.array([pos[k]['fs'] for k in ks])
-    cx=X[:,0]+(tw+4)/2; hw=(2*r+8+tw)/2+4          # caixa [x-r-4, x+r+4+tw] com folga
-    hh=np.maximum(fs*0.85,r)+4
-    return X,cx,hw,hh
 def redistribuir(pos,esc_bloco=1.25,it=800):
-    """Afasta os blocos e separa as caixas (círculo + rótulo à direita) para não haver sobreposição na página."""
+    """Afasta os blocos e separa as caixas (círculo desenhado = r*1,7; rótulo centrado), como na figura do capítulo."""
     ks=list(pos); n=len(ks)
     if n<2: return
     X=np.array([[pos[k]['x'],pos[k]['y']] for k in ks],float); C=np.array([pos[k]['com'] for k in ks]); g=X.mean(0)
     for c in set(C.tolist()):
         m=C==c; ce=X[m].mean(0); X[m]+=(g+(ce-g)*esc_bloco)-ce
-    for k,(x,y) in zip(ks,X): pos[k]['x']=float(x); pos[k]['y']=float(y)
-    off=np.array([(pos[k]['tw']+4)/2 for k in ks])
-    hw=np.array([(2*pos[k]['r']+8+pos[k]['tw'])/2+4 for k in ks]); hh=np.array([max(pos[k]['fs']*0.85,pos[k]['r'])+4 for k in ks])
+    hw=np.array([max(pos[k]['tw']*0.5,pos[k]['r']*1.7+8)+8 for k in ks]); hh=np.array([max(pos[k]['fs']*0.95,pos[k]['r']*1.7+6)+4 for k in ks])
     for _ in range(it):
-        cx=X[:,0]+off
-        dx=cx[None,:]-cx[:,None]; dy=X[None,:,1]-X[:,None,1]
+        dx=X[None,:,0]-X[:,None,0]; dy=X[None,:,1]-X[:,None,1]
         ox=hw[:,None]+hw[None,:]-np.abs(dx); oy=hh[:,None]+hh[None,:]-np.abs(dy)
         sob=(ox>0)&(oy>0); np.fill_diagonal(sob,False)
         if not sob.any(): break
