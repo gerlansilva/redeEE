@@ -84,7 +84,7 @@ nrm_d=dict(zip(ids_l,nrm))
 fam='Inter'
 try: fm.findfont('Inter',fallback_to_default=False)
 except Exception: fam='DejaVu Sans'
-DPI=200; FW=12.0; FH=FW*Hh/W
+DPI=400; FW=12.0; FH=FW*Hh/W
 fig=plt.figure(figsize=(FW,FH),dpi=DPI); ax=fig.add_axes([0,0,1,1]); ax.set_xlim(x0,x1); ax.set_ylim(y1,y0); ax.axis('off')
 fig.patch.set_facecolor('white')
 pt=lambda px: px*(FW*72/W)               # unidades do desenho -> pontos tipográficos
