@@ -9,31 +9,34 @@ import numpy as np
 import networkx as nx
 from redes.viz import similitude as sim
 
-def redistribuir(pos,esc_bloco=1.25,it=600):
-    ks=list(pos)
-    cs={}
-    for k in ks: cs.setdefault(pos[k]['com'],[]).append(k)
-    gx=np.mean([pos[k]['x'] for k in ks]); gy=np.mean([pos[k]['y'] for k in ks])
-    for c,m in cs.items():
-        cx=np.mean([pos[k]['x'] for k in m]); cy=np.mean([pos[k]['y'] for k in m])
-        nx_,ny_=gx+(cx-gx)*esc_bloco,gy+(cy-gy)*esc_bloco
-        for k in m: pos[k]['x']+=nx_-cx; pos[k]['y']+=ny_-cy
-    hw={k:max(pos[k]['tw']*0.5,pos[k]['r']*1.7+8)+8 for k in ks}
-    hh={k:max(pos[k]['fs']*0.95,pos[k]['r']*1.7+6)+4 for k in ks}
+import numpy as np
+def caixas(pos,ks):
+    """Caixa de cada nó como a página a desenha: círculo + rótulo à direita (x+r+4, largura tw)."""
+    X=np.array([[pos[k]['x'],pos[k]['y']] for k in ks],float)
+    r=np.array([pos[k]['r'] for k in ks]); tw=np.array([pos[k]['tw'] for k in ks]); fs=np.array([pos[k]['fs'] for k in ks])
+    cx=X[:,0]+(tw+4)/2; hw=(2*r+8+tw)/2+4          # caixa [x-r-4, x+r+4+tw] com folga
+    hh=np.maximum(fs*0.85,r)+4
+    return X,cx,hw,hh
+def redistribuir(pos,esc_bloco=1.25,it=800):
+    """Afasta os blocos e separa as caixas (círculo + rótulo à direita) para não haver sobreposição na página."""
+    ks=list(pos); n=len(ks)
+    if n<2: return
+    X=np.array([[pos[k]['x'],pos[k]['y']] for k in ks],float); C=np.array([pos[k]['com'] for k in ks]); g=X.mean(0)
+    for c in set(C.tolist()):
+        m=C==c; ce=X[m].mean(0); X[m]+=(g+(ce-g)*esc_bloco)-ce
+    for k,(x,y) in zip(ks,X): pos[k]['x']=float(x); pos[k]['y']=float(y)
+    off=np.array([(pos[k]['tw']+4)/2 for k in ks])
+    hw=np.array([(2*pos[k]['r']+8+pos[k]['tw'])/2+4 for k in ks]); hh=np.array([max(pos[k]['fs']*0.85,pos[k]['r'])+4 for k in ks])
     for _ in range(it):
-        mov=False
-        for a in range(len(ks)):
-            for b in range(a+1,len(ks)):
-                i,j=ks[a],ks[b]
-                dx=pos[j]['x']-pos[i]['x']; dy=pos[j]['y']-pos[i]['y']
-                ox=hw[i]+hw[j]-abs(dx); oy=hh[i]+hh[j]-abs(dy)
-                if ox>0 and oy>0:
-                    mov=True
-                    if oy<=ox*0.6 or ox<=0:
-                        s_=(1 if dy>=0 else -1)*(oy/2+0.5); pos[i]['y']-=s_; pos[j]['y']+=s_
-                    else:
-                        s_=(1 if dx>=0 else -1)*(ox/2+0.5)*0.6; pos[i]['x']-=s_; pos[j]['x']+=s_
-        if not mov: break
+        cx=X[:,0]+off
+        dx=cx[None,:]-cx[:,None]; dy=X[None,:,1]-X[:,None,1]
+        ox=hw[:,None]+hw[None,:]-np.abs(dx); oy=hh[:,None]+hh[None,:]-np.abs(dy)
+        sob=(ox>0)&(oy>0); np.fill_diagonal(sob,False)
+        if not sob.any(): break
+        vert=sob&(oy<=ox*0.6); hor=sob&~vert
+        sy=np.where(dy>=0,1,-1)*(oy/2+0.5); sx=np.where(dx>=0,1,-1)*(ox/2+0.5)*0.6
+        X[:,1]-=np.where(vert,sy,0).sum(1); X[:,0]-=np.where(hor,sx,0).sum(1)
+    for k,(x,y) in zip(ks,X): pos[k]['x']=float(x); pos[k]['y']=float(y)
 D=json.load(open('rede_data.json'))
 nodes={n[0]:n for n in D['nodes']}
 def layout_for(gmin,syn,cls=None,ego=None):
