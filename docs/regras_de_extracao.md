@@ -10,7 +10,7 @@ Uma aresta existe SOMENTE se a ficha afirma a relação (ou o ano). NÃO infira,
 ## Aresta (campos)
 {"source":"<nome canônico>","source_type":"pessoa|instituicao|periodico|evento|grupo|programa|marco|documento",
  "target":"<nome canônico>","target_type":"...",
- "relation":"um de: criou|fundou|presidiu|coordenou|orientou|formou_em|trabalhou_em|membro_de|organizou|realizou_em|publicou_em|editou|influenciou|trouxe_ao_brasil|originou|sucedeu|incorporou|financiou|ministrou_curso_em|colaborou_com|participou_de",
+ "relation":"um de: criou|fundou|presidiu|coordenou|orientou|formou_em|trabalhou_em|membro_de|organizou|realizou_em|publicou_em|editou|influenciou|trouxe_ao_brasil|originou|sucedeu|incorporou|financiou|ministrou_curso_em|colaborou_com|participou_de|vinculado_a|lista_grupo",
  "year":<int|null>,"year_end":<int|null>,
  "ctx_source":"<país/comunidade de source, ex.: Espanha, Brasil, Reino Unido/ISI, EUA, França, Austrália, Internacional>",
  "ctx_target":"<idem para target>",
@@ -36,3 +36,6 @@ Marque ctx corretamente: é ele que permite desenhar o fluxo internacional→Bra
 - Sempre doc+ficha+page. Sem página na ficha: page="s/p".
 - Não copie citações literais >15 palavras; evidence é paráfrase.
 - Ao terminar, valide: `python3 -I -c "import json;[json.loads(l) for l in open(ARQ)]"` nos dois arquivos, e responda só com: arquivos, nº de arestas, nº de nós, 3 observações sobre ambiguidades/conflitos.
+
+## Lote G (03/12/2026): grupos de pesquisa
+Duas relações entram só nesse lote: `vinculado_a` (grupo → instituição onde o DGP o cadastra) e `lista_grupo` (GT-12/SBEM → grupo que a página do GT-12 lista). As fontes são o Diretório dos Grupos de Pesquisa do CNPq (consulta de 03/12/2026) e a página do GT-12 no site da SBEM, ambas sem página (`s/p`). O registro da busca e as regras de inclusão dos 42 grupos estão no capítulo e no registro da busca no DGP.

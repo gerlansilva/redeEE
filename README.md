@@ -2,7 +2,7 @@
 
 Rede historiográfica usada no capítulo da tese *Redes que contam histórias da constituição da área de pesquisa em Educação Estatística* (Gerlan Silva da Silva, UFSCar). Ela reúne as relações entre pessoas, instituições, eventos, grupos, periódicos e programas que as fontes consultadas afirmam, para ajudar a escrever e conferir o capítulo.
 
-**Corpus (13/11/2026):** 438 nós, 772 arestas (716 afirmadas, 56 incertas), 50 documentos, 120 pontes exterior–Brasil.
+**Corpus (03/12/2026):** 493 nós, 834 arestas (778 afirmadas, 56 incertas), 52 documentos, 120 pontes exterior–Brasil. Em 03/12/2026 entrou uma camada de grupos de pesquisa (62 arestas, 55 nós novos): os 42 grupos do Diretório dos Grupos de Pesquisa do CNPq com a Educação Estatística no nome, em linha ou em palavra-chave de linha, ligados à instituição (`vinculado_a`), os 19 que a página do GT-12 da SBEM lista (`lista_grupo`) e a coordenação atual do GT-12 (Carlos Eduardo Monteiro, UFPE). Lote `G` em `dados/lotes/`.
 
 ## Como a rede foi construída
 
@@ -21,9 +21,9 @@ Rede historiográfica usada no capítulo da tese *Redes que contam histórias da
 | `dados/rede.json` | Nós e arestas consolidados (fonte única da verdade) |
 | `dados/lotes/` | Saída bruta da extração, por lote |
 | `dados/arestas_para_conferencia.csv` | Todas as arestas, para conferir contra os PDFs |
-| `scripts/` | `consolidar.py`, `gerar_dados_pagina.py` e `build_layouts.py` (dados e posições da página), `figura_estatica.py` (figura do capítulo) |
+| `scripts/` | `consolidar.py`, `gerar_dados_pagina.py` e `build_layouts.py` (dados e posições da página), `figura_estatica.py` (figura no estilo do Redes) e `figura_litspace.py` (figura do capítulo, no estilo do [LitSpace](https://github.com/gerlansilva/LitSpace)) |
 | `index.html`, `rede_data.json`, `layouts.json` | Página interativa (na raiz, para o Cloudflare Pages servir `https://redeee.pages.dev/`) |
-| `figuras/` | Figura estática para o capítulo |
+| `figuras/` | Figura estática para o capítulo (estilo LitSpace; `rede_figura_redes.svg` é a versão no estilo do Redes) |
 | `docs/` | Regras de extração e números da rede |
 
 ## Reproduzir
@@ -33,7 +33,8 @@ pip install networkx numpy git+https://github.com/gerlansilva/redes
 # 1) consolidar os lotes (lê edges_*/nodes_* do diretório atual e grava rede.json e arestas_para_conferencia.csv)
 (cd dados/lotes && python3 ../../scripts/consolidar.py && mv rede.json arestas_para_conferencia.csv ..)
 # 2) figura estática 
-python3 scripts/figura_estatica.py 3 figuras/rede_figura.svg dados/rede.json
+python3 scripts/figura_litspace.py 3 figuras/rede_figura.png dados/rede.json   # grava .png e .svg (estilo LitSpace)
+python3 scripts/figura_estatica.py 3 figuras/rede_figura_redes.svg dados/rede.json   # versão no estilo do Redes
 # 3) página interativa
 python3 scripts/gerar_dados_pagina.py dados/rede.json rede_data.json
 python3 scripts/build_layouts.py   # grava layouts.json (~40 s) na raiz

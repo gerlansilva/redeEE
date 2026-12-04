@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1223.3 -791.6 2556.6 1900.4" width="2556.6" height="1900.4" font-family="Inter, Arial, sans-serif" role="img" aria-labelledby="sim-t sim-d">
+<title id="sim-t">Análise de similitude dos resumos</title><desc id="sim-d">Grafo de similitude com 80 palavras em 7 blocos, calculado sobre 52 resumos. Blocos: CIEEE 1999 (Florianópolis), Carmen Batanero, IASE; GT-12/SBEM, Celi Espasandin Lopes, Suzi Samá Pinto; International Study Grou…, Universidade de Granada, SERJ; Comitê de Educação do ISI, ICOTS-1 (Sheffield, 1982), ISI; Ensino em Re-Vista, Keli Cristina Conti, Audy Salcedo; Cileda de Queiroz e Silv…, PUC-SP, PEA-MAT.</desc>
+<rect x="-1223.3" y="-791.6" width="2556.6" height="1900.4" fill="#FFFFFF"/>
+<g class="sim-halos">
+<g opacity="0.15"><polygon points="-534.4,-472.2 -449.8,-572.3 -313.8,-609.4 -253.8,-609.4 -64.9,-496.6 71.1,-242.8 71.1,-226.4 -147.7,-158.0 -241.8,-158.0 -533.0,-379.0 -534.4,-452.6" fill="#2F2BFF" stroke="#2F2BFF" stroke-width="40" stroke-linejoin="round"/></g>
+<g opacity="0.15"><polygon points="-50.1,-1.8 154.7,-1.8 548.6,199.6 671.6,273.8 671.6,293.4 529.1,480.2 97.6,481.3 -1.5,481.3 -50.1,14.6" fill="#00A344" stroke="#00A344" stroke-width="40" stroke-linejoin="round"/></g>
+<g opacity="0.15"><polygon points="-852.5,232.9 -456.7,189.3 -189.7,189.3 -189.7,208.0 -401.3,381.3 -618.6,413.1 -746.3,413.1 -841.4,328.0 -852.5,251.5" fill="#6A3BFF" stroke="#6A3BFF" stroke-width="40" stroke-linejoin="round"/></g>
+<g opacity="0.15"><polygon points="-1188.3,-466.4 -1011.6,-466.4 -691.0,-283.7 -673.6,-209.9 -673.6,-187.0 -757.3,-143.2 -885.6,-103.0 -943.7,-103.0 -1012.5,-161.7 -1188.3,-450.0" fill="#B45309" stroke="#B45309" stroke-width="40" stroke-linejoin="round"/></g>
+<g opacity="0.15"><polygon points="159.7,-562.3 188.1,-643.9 502.3,-766.6 690.3,-766.6 805.3,-705.1 805.3,-685.4 767.6,-382.8 475.6,-382.8 298.8,-408.3 159.7,-543.6" fill="#0B1F66" stroke="#0B1F66" stroke-width="40" stroke-linejoin="round"/></g>
+<g opacity="0.15"><polygon points="-329.9,781.5 -316.8,653.8 -69.6,653.8 61.1,802.4 61.1,825.2 -124.7,979.9 -187.4,979.9 -329.9,797.9" fill="#0E7490" stroke="#0E7490" stroke-width="40" stroke-linejoin="round"/></g>
+<g opacity="0.15"><polygon points="751.4,-267.0 958.5,-267.0 1203.3,-265.2 1298.3,-87.2 1298.3,-66.2 1060.2,37.5 957.8,37.5 751.4,-247.4" fill="#8B5CF6" stroke="#8B5CF6" stroke-width="40" stroke-linejoin="round"/></g>
+</g>
+<g class="sim-extras" stroke-linecap="round">
+<line x1="238.8" y1="429.3" x2="252.4" y2="309.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-246.8" y1="865.5" x2="128.2" y2="230.9" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-563.1" y1="269.5" x2="-267.0" y2="-278.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-563.1" y1="269.5" x2="-655.5" y2="292.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="510.6" y1="-756.8" x2="-713.0" y2="343.7" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-845.1" y1="242.2" x2="-807.1" y2="266.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-179.9" y1="970.5" x2="-215.0" y2="902.0" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="988.9" y1="-255.9" x2="982.4" y2="-76.7" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-738.0" y1="403.3" x2="-344.1" y2="-337.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="5.9" y1="472.0" x2="127.6" y2="339.9" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-215.0" y1="902.0" x2="-217.1" y2="840.4" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="982.4" y1="-76.7" x2="252.4" y2="309.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-217.1" y1="840.4" x2="-276.1" y2="813.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-217.1" y1="840.4" x2="252.4" y2="309.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-713.0" y1="343.7" x2="-807.1" y2="266.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="759.6" y1="-257.2" x2="252.4" y2="309.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="759.6" y1="-257.2" x2="879.4" y2="-123.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="127.6" y1="339.9" x2="218.9" y2="366.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="127.6" y1="339.9" x2="-484.1" y2="222.0" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="252.4" y1="309.8" x2="-403.2" y2="-438.3" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="252.4" y1="309.8" x2="-276.1" y2="813.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="252.4" y1="309.8" x2="-832.5" y2="317.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="252.4" y1="309.8" x2="444.8" y2="283.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="495.6" y1="-670.6" x2="364.1" y2="-527.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="431.1" y1="-459.7" x2="-523.6" y2="-389.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-523.6" y1="-389.5" x2="-526.2" y2="-462.4" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="148.2" y1="154.2" x2="55.8" y2="280.7" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="148.2" y1="154.2" x2="-344.1" y2="-337.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="148.2" y1="154.2" x2="232.9" y2="180.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="148.2" y1="154.2" x2="364.1" y2="-527.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="148.2" y1="154.2" x2="483.1" y2="-392.1" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="148.2" y1="154.2" x2="11.2" y2="86.9" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="148.2" y1="154.2" x2="-807.1" y2="266.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="444.8" y1="283.6" x2="391.2" y2="232.2" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="55.8" y1="280.7" x2="-344.1" y2="-337.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-344.1" y1="-337.6" x2="232.9" y2="180.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-344.1" y1="-337.6" x2="218.9" y2="366.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-344.1" y1="-337.6" x2="364.1" y2="-527.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-344.1" y1="-337.6" x2="577.9" y2="-695.2" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-344.1" y1="-337.6" x2="-727.1" y2="370.1" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-344.1" y1="-337.6" x2="-411.7" y2="-307.1" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-344.1" y1="-337.6" x2="-655.5" y2="292.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-344.1" y1="-337.6" x2="11.2" y2="86.9" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-344.1" y1="-337.6" x2="-807.1" y2="266.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="965.3" y1="28.1" x2="879.4" y2="-123.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-296.5" y1="-486.4" x2="-267.0" y2="-278.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="128.2" y1="230.9" x2="-403.2" y2="-438.3" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="128.2" y1="230.9" x2="33.4" y2="345.4" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="128.2" y1="230.9" x2="11.2" y2="86.9" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="307.1" y1="-418.2" x2="364.1" y2="-527.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="307.1" y1="-418.2" x2="879.4" y2="-123.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-440.9" y1="-562.1" x2="-304.5" y2="-598.9" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-1075.0" y1="-353.9" x2="-1019.5" y2="-242.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-303.7" y1="-408.5" x2="-1019.5" y2="-242.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-403.2" y1="-438.3" x2="232.9" y2="180.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-403.2" y1="-438.3" x2="-267.0" y2="-278.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.60" stroke-dasharray="4 3"/>
+<line x1="-297.7" y1="710.5" x2="-276.1" y2="813.8" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-1019.5" y1="-242.8" x2="-942.7" y2="-198.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-1019.5" y1="-242.8" x2="-267.0" y2="-278.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-1019.5" y1="-242.8" x2="-948.7" y2="-272.4" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-727.1" y1="370.1" x2="-948.7" y2="-272.4" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="577.9" y1="-695.2" x2="232.9" y2="180.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="322.8" y1="256.1" x2="309.6" y2="205.1" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-309.4" y1="663.1" x2="-304.5" y2="-598.9" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-655.5" y1="292.5" x2="-267.0" y2="-278.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-304.5" y1="-598.9" x2="-378.5" y2="-537.2" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-948.7" y1="-272.4" x2="-378.5" y2="-537.2" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-936.3" y1="-112.3" x2="-267.0" y2="-278.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-267.0" y1="-278.5" x2="-942.7" y2="-198.5" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+<line x1="-267.0" y1="-278.5" x2="-411.7" y2="-307.1" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.60" stroke-dasharray="4 3"/>
+<line x1="-276.1" y1="813.8" x2="218.9" y2="366.6" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.10" stroke-dasharray="4 3"/>
+</g>
+<g class="sim-arvore" stroke-linecap="round">
+<line x1="869.7" y1="-231.9" x2="988.9" y2="-255.9" stroke="#8B5CF6" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="869.7" y1="-231.9" x2="252.4" y2="309.8" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="869.7" y1="-231.9" x2="759.6" y2="-257.2" stroke="#8B5CF6" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="869.7" y1="-231.9" x2="879.4" y2="-123.5" stroke="#8B5CF6" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-526.6" y1="246.1" x2="-484.1" y2="222.0" stroke="#6A3BFF" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-526.6" y1="246.1" x2="-563.1" y2="269.5" stroke="#6A3BFF" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="238.8" y1="429.3" x2="218.9" y2="366.6" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="238.8" y1="429.3" x2="-832.5" y2="317.8" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="121.3" y1="78.9" x2="148.2" y2="154.2" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-246.8" y1="865.5" x2="-276.1" y2="813.8" stroke="#0E7490" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-246.8" y1="865.5" x2="-217.1" y2="840.4" stroke="#0E7490" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-246.8" y1="865.5" x2="-215.0" y2="902.0" stroke="#0E7490" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-449.3" y1="198.6" x2="-484.1" y2="222.0" stroke="#6A3BFF" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-449.3" y1="198.6" x2="252.4" y2="309.8" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="510.6" y1="-756.8" x2="495.6" y2="-670.6" stroke="#0B1F66" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="510.6" y1="-756.8" x2="-267.0" y2="-278.5" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-845.1" y1="242.2" x2="-344.1" y2="-337.6" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="250.5" y1="-576.9" x2="193.6" y2="-635.7" stroke="#0B1F66" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="250.5" y1="-576.9" x2="167.2" y2="-552.9" stroke="#0B1F66" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="250.5" y1="-576.9" x2="364.1" y2="-527.8" stroke="#0B1F66" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="250.5" y1="-576.9" x2="11.2" y2="86.9" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="167.2" y1="-552.9" x2="322.8" y2="256.1" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-1135.4" y1="-412.1" x2="-1182.8" y2="-458.2" stroke="#B45309" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-1135.4" y1="-412.1" x2="-1075.0" y2="-353.9" stroke="#B45309" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-179.9" y1="970.5" x2="128.2" y2="230.9" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-1007.7" y1="-329.2" x2="-948.7" y2="-272.4" stroke="#B45309" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-1007.7" y1="-329.2" x2="-1075.0" y2="-353.9" stroke="#B45309" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="493.4" y1="209.0" x2="391.2" y2="232.2" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="493.4" y1="209.0" x2="444.8" y2="283.6" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-738.0" y1="403.3" x2="-727.1" y2="370.1" stroke="#6A3BFF" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="5.9" y1="472.0" x2="-344.1" y2="-337.6" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="982.4" y1="-76.7" x2="965.3" y2="28.1" stroke="#8B5CF6" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="982.4" y1="-76.7" x2="879.4" y2="-123.5" stroke="#8B5CF6" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-155.7" y1="-234.6" x2="-267.0" y2="-278.5" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-713.0" y1="343.7" x2="-727.1" y2="370.1" stroke="#6A3BFF" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-713.0" y1="343.7" x2="-655.5" y2="292.5" stroke="#6A3BFF" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="127.6" y1="339.9" x2="55.8" y2="280.7" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="127.6" y1="339.9" x2="252.4" y2="309.8" stroke="#00A344" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="127.6" y1="339.9" x2="33.4" y2="345.4" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="252.4" y1="309.8" x2="307.1" y2="-418.2" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="252.4" y1="309.8" x2="148.2" y2="154.2" stroke="#00A344" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="252.4" y1="309.8" x2="232.9" y2="180.6" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="252.4" y1="309.8" x2="218.9" y2="366.6" stroke="#00A344" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="252.4" y1="309.8" x2="391.2" y2="232.2" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="252.4" y1="309.8" x2="343.3" y2="391.0" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="252.4" y1="309.8" x2="128.2" y2="230.9" stroke="#00A344" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="252.4" y1="309.8" x2="309.6" y2="205.1" stroke="#00A344" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="252.4" y1="309.8" x2="322.8" y2="256.1" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="495.6" y1="-670.6" x2="577.9" y2="-695.2" stroke="#0B1F66" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="431.1" y1="-459.7" x2="364.1" y2="-527.8" stroke="#0B1F66" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="431.1" y1="-459.7" x2="483.1" y2="-392.1" stroke="#0B1F66" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-523.6" y1="-389.5" x2="-403.2" y2="-438.3" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="3.97"/>
+<line x1="148.2" y1="154.2" x2="-403.2" y2="-438.3" stroke="#64748B" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-44.6" y1="6.4" x2="11.2" y2="86.9" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-344.1" y1="-337.6" x2="-403.2" y2="-438.3" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="5.00"/>
+<line x1="-344.1" y1="-337.6" x2="-276.1" y2="813.8" stroke="#64748B" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-344.1" y1="-337.6" x2="-267.0" y2="-278.5" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="3.97"/>
+<line x1="-344.1" y1="-337.6" x2="-297.7" y2="710.5" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-832.5" y1="317.8" x2="-807.1" y2="266.6" stroke="#6A3BFF" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-296.5" y1="-486.4" x2="-403.2" y2="-438.3" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-296.5" y1="-486.4" x2="-304.5" y2="-598.9" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-1003.6" y1="-171.9" x2="-942.7" y2="-198.5" stroke="#B45309" stroke-opacity="0.8" stroke-width="3.97"/>
+<line x1="-1003.6" y1="-171.9" x2="-1019.5" y2="-242.8" stroke="#B45309" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-526.2" y1="-462.4" x2="-403.2" y2="-438.3" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-440.9" y1="-562.1" x2="-403.2" y2="-438.3" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-440.9" y1="-562.1" x2="-948.7" y2="-272.4" stroke="#64748B" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-303.7" y1="-408.5" x2="-403.2" y2="-438.3" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-403.2" y1="-438.3" x2="-411.7" y2="-307.1" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="3.97"/>
+<line x1="-403.2" y1="-438.3" x2="-378.5" y2="-537.2" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-629.5" y1="340.8" x2="-655.5" y2="292.5" stroke="#6A3BFF" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-297.7" y1="710.5" x2="-309.4" y2="663.1" stroke="#0E7490" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="409.2" y1="472.0" x2="343.3" y2="391.0" stroke="#00A344" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-236.3" y1="-166.2" x2="-267.0" y2="-278.5" stroke="#2F2BFF" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-888.2" y1="-308.5" x2="-948.7" y2="-272.4" stroke="#B45309" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-324.4" y1="789.7" x2="-276.1" y2="813.8" stroke="#0E7490" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-727.1" y1="370.1" x2="-267.0" y2="-278.5" stroke="#64748B" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-948.7" y1="-272.4" x2="-942.7" y2="-198.5" stroke="#B45309" stroke-opacity="0.8" stroke-width="2.95"/>
+<line x1="-936.3" y1="-112.3" x2="-942.7" y2="-198.5" stroke="#B45309" stroke-opacity="0.8" stroke-width="1.92"/>
+<line x1="-942.7" y1="-198.5" x2="-878.8" y2="-151.4" stroke="#B45309" stroke-opacity="0.8" stroke-width="1.92"/>
+</g>
+<g class="sim-nos">
+<circle cx="869.7" cy="-231.9" r="8.4" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5"><title>GREF: 4 resumos</title></circle>
+<circle cx="-526.6" cy="246.1" r="6.4" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Mauren Porciúncula: 2 resumos</title></circle>
+<circle cx="238.8" cy="429.3" r="7.2" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>I Seminário Hispano-Brasileiro d…: 3 resumos</title></circle>
+<circle cx="121.3" cy="78.9" r="4.5" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>UNICSUL: 1 resumo</title></circle>
+<circle cx="-246.8" cy="865.5" r="8.4" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.5"><title>PUC-SP: 4 resumos</title></circle>
+<circle cx="-449.3" cy="198.6" r="6.4" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Disciplina nacional de letrament…: 2 resumos</title></circle>
+<circle cx="-563.1" cy="269.5" r="7.2" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Iddo Gal: 3 resumos</title></circle>
+<circle cx="510.6" cy="-756.8" r="7.2" fill="#0B1F66" stroke="#FFFFFF" stroke-width="1.5"><title>Hipótesis Alternativa: 3 resumos</title></circle>
+<circle cx="-845.1" cy="242.2" r="6.4" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Antonio Estepa: 2 resumos</title></circle>
+<circle cx="250.5" cy="-576.9" r="7.9" fill="#0B1F66" stroke="#FFFFFF" stroke-width="1.5"><title>Keli Cristina Conti: 4 resumos</title></circle>
+<circle cx="167.2" cy="-552.9" r="6.4" fill="#0B1F66" stroke="#FFFFFF" stroke-width="1.5"><title>Educação Matemática em Revista –…: 2 resumos</title></circle>
+<circle cx="-1135.4" cy="-412.1" r="6.4" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>Teaching Statistics: 2 resumos</title></circle>
+<circle cx="-179.9" cy="970.5" r="6.4" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.5"><title>UESC: 2 resumos</title></circle>
+<circle cx="-1007.7" cy="-329.2" r="6.4" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>Vic Barnett: 2 resumos</title></circle>
+<circle cx="988.9" cy="-255.9" r="6.4" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5"><title>1º ENCEPAI (UFPE, 2016): 2 resumos</title></circle>
+<circle cx="493.4" cy="209.0" r="6.4" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>UFPA: 2 resumos</title></circle>
+<circle cx="-738.0" cy="403.3" r="7.2" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Joan Garfield: 2 resumos</title></circle>
+<circle cx="5.9" cy="472.0" r="6.4" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>REVEMAT: 2 resumos</title></circle>
+<circle cx="-215.0" cy="902.0" r="7.2" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.5"><title>Sandra Magina: 3 resumos</title></circle>
+<circle cx="982.4" cy="-76.7" r="8.4" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5"><title>Grupo de Estudos em Raciocínio C…: 4 resumos</title></circle>
+<circle cx="-217.1" cy="840.4" r="7.9" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.5"><title>PEA-MAT: 4 resumos</title></circle>
+<circle cx="-155.7" cy="-234.6" r="4.5" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Probability and Statistics Educa…: 1 resumo</title></circle>
+<circle cx="-713.0" cy="343.7" r="8.8" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>SERN: 4 resumos</title></circle>
+<circle cx="759.6" cy="-257.2" r="7.2" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5"><title>Gilda Lisbôa Guimarães: 3 resumos</title></circle>
+<circle cx="127.6" cy="339.9" r="9.2" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>Suzi Samá Pinto: 6 resumos</title></circle>
+<circle cx="252.4" cy="309.8" r="14.0" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>GT-12/SBEM: 20 resumos</title></circle>
+<circle cx="495.6" cy="-670.6" r="7.2" fill="#0B1F66" stroke="#FFFFFF" stroke-width="1.5"><title>Audy Salcedo: 3 resumos</title></circle>
+<circle cx="-484.1" cy="222.0" r="7.2" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>FURG: 3 resumos</title></circle>
+<circle cx="431.1" cy="-459.7" r="7.2" fill="#0B1F66" stroke="#FFFFFF" stroke-width="1.5"><title>Regina Célia Grando: 3 resumos</title></circle>
+<circle cx="-523.6" cy="-389.5" r="8.4" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>UFSC: 3 resumos</title></circle>
+<circle cx="193.6" cy="-635.7" r="4.5" fill="#0B1F66" stroke="#FFFFFF" stroke-width="1.5"><title>Educação Matemática em Foco: 1 resumo</title></circle>
+<circle cx="148.2" cy="154.2" r="10.9" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>Celi Espasandin Lopes: 10 resumos</title></circle>
+<circle cx="444.8" cy="283.6" r="7.2" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>III Fórum do GT12 (Belém): 3 resumos</title></circle>
+<circle cx="55.8" cy="280.7" r="7.2" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>Caminhos da Educação Matemática …: 3 resumos</title></circle>
+<circle cx="-44.6" cy="6.4" r="4.5" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>Rodrigo Medeiros dos Santos: 1 resumo</title></circle>
+<circle cx="-344.1" cy="-337.6" r="13.8" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Carmen Batanero: 18 resumos</title></circle>
+<circle cx="965.3" cy="28.1" r="6.4" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5"><title>Rute Borba: 2 resumos</title></circle>
+<circle cx="-832.5" cy="317.8" r="7.9" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Grupo FQM-126 (Granada): 3 resumos</title></circle>
+<circle cx="-296.5" cy="-486.4" r="7.9" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Lisbeth Kaiserlian Cordani: 3 resumos</title></circle>
+<circle cx="-1003.6" cy="-171.9" r="7.9" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>UNESCO: 2 resumos</title></circle>
+<circle cx="128.2" cy="230.9" r="9.2" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>Irene Maurício Cazorla: 6 resumos</title></circle>
+<circle cx="-526.2" cy="-462.4" r="7.2" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>PRESTA: 2 resumos</title></circle>
+<circle cx="307.1" cy="-418.2" r="7.2" fill="#0B1F66" stroke="#FFFFFF" stroke-width="1.5"><title>Carlos Eduardo Ferreira Monteiro: 3 resumos</title></circle>
+<circle cx="-440.9" cy="-562.1" r="7.9" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Clóvis Peres: 3 resumos</title></circle>
+<circle cx="-1075.0" cy="-353.9" r="7.2" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>TOTSAS: 3 resumos</title></circle>
+<circle cx="-303.7" cy="-408.5" r="7.2" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>IASI: 2 resumos</title></circle>
+<circle cx="-403.2" cy="-438.3" r="14.0" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>CIEEE 1999 (Florianópolis): 13 resumos</title></circle>
+<circle cx="-629.5" cy="340.8" r="4.5" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Maxine Pfannkuch: 1 resumo</title></circle>
+<circle cx="391.2" cy="232.2" r="7.2" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>GEDIM-STATISTIC: 3 resumos</title></circle>
+<circle cx="879.4" cy="-123.5" r="9.2" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5"><title>UFPE: 5 resumos</title></circle>
+<circle cx="-297.7" cy="710.5" r="7.2" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.5"><title>Zetetiké: 3 resumos</title></circle>
+<circle cx="409.2" cy="472.0" r="4.5" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>UNESP Rio Claro: 1 resumo</title></circle>
+<circle cx="-1019.5" cy="-242.8" r="8.8" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>ISI: 6 resumos</title></circle>
+<circle cx="364.1" cy="-527.8" r="8.8" fill="#0B1F66" stroke="#FFFFFF" stroke-width="1.5"><title>Ensino em Re-Vista: 6 resumos</title></circle>
+<circle cx="-236.3" cy="-166.2" r="4.5" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Mary Regier: 1 resumo</title></circle>
+<circle cx="-1182.8" cy="-458.2" r="4.5" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>Royal Statistical Society: 1 resumo</title></circle>
+<circle cx="-888.2" cy="-308.5" r="4.5" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>Lennart Råde: 1 resumo</title></circle>
+<circle cx="-324.4" cy="789.7" r="4.5" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.5"><title>ReBECEM: 1 resumo</title></circle>
+<circle cx="-727.1" cy="370.1" r="9.6" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>International Study Group for Re…: 5 resumos</title></circle>
+<circle cx="577.9" cy="-695.2" r="7.2" fill="#0B1F66" stroke="#FFFFFF" stroke-width="1.5"><title>III CIBEM (Caracas, 1998): 3 resumos</title></circle>
+<circle cx="11.2" cy="86.9" r="8.4" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>UNICAMP: 5 resumos</title></circle>
+<circle cx="33.4" cy="345.4" r="6.4" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>ReviSeM: 2 resumos</title></circle>
+<circle cx="322.8" cy="256.1" r="7.2" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>VIII SIPEM (2021): 3 resumos</title></circle>
+<circle cx="-309.4" cy="663.1" r="6.4" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.5"><title>Ailton Paulo de Oliveira Júnior: 2 resumos</title></circle>
+<circle cx="483.1" cy="-392.1" r="6.4" fill="#0B1F66" stroke="#FFFFFF" stroke-width="1.5"><title>Revista de Educação PUC-Campinas: 2 resumos</title></circle>
+<circle cx="-807.1" cy="266.6" r="8.8" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Universidade de Granada: 5 resumos</title></circle>
+<circle cx="-655.5" cy="292.5" r="8.8" fill="#6A3BFF" stroke="#FFFFFF" stroke-width="1.5"><title>SERJ: 5 resumos</title></circle>
+<circle cx="343.3" cy="391.0" r="6.4" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>GPEE: 2 resumos</title></circle>
+<circle cx="-304.5" cy="-598.9" r="8.4" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>USP: 4 resumos</title></circle>
+<circle cx="-948.7" cy="-272.4" r="9.6" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>ICOTS-1 (Sheffield, 1982): 7 resumos</title></circle>
+<circle cx="-936.3" cy="-112.3" r="6.4" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>ISLP: 2 resumos</title></circle>
+<circle cx="-267.0" cy="-278.5" r="12.5" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>IASE: 13 resumos</title></circle>
+<circle cx="232.9" cy="180.6" r="8.4" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>Dione Lucchesi de Carvalho: 5 resumos</title></circle>
+<circle cx="-276.1" cy="813.8" r="10.0" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.5"><title>Cileda de Queiroz e Silva Coutinho: 7 resumos</title></circle>
+<circle cx="-378.5" cy="-537.2" r="7.2" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Pedro Morettin: 3 resumos</title></circle>
+<circle cx="-942.7" cy="-198.5" r="10.0" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>Comitê de Educação do ISI: 6 resumos</title></circle>
+<circle cx="309.6" cy="205.1" r="7.2" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>SBEM: 2 resumos</title></circle>
+<circle cx="218.9" cy="366.6" r="8.8" fill="#00A344" stroke="#FFFFFF" stroke-width="1.5"><title>Educação Matemática Pesquisa: 5 resumos</title></circle>
+<circle cx="-878.8" cy="-151.4" r="4.5" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"><title>P.C. Mahalanobis: 1 resumo</title></circle>
+<circle cx="-411.7" cy="-307.1" r="8.8" fill="#2F2BFF" stroke="#FFFFFF" stroke-width="1.5"><title>Maria Gabriella Ottaviani: 3 resumos</title></circle>
+</g><g class="sim-rotulos">
+<text class="rot" x="882.1" y="-226.6" font-size="15.2" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">GREF</text>
+<text class="rot" x="-516.2" y="250.8" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Mauren Porciúncula</text>
+<text class="rot" x="250.0" y="434.3" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">I Seminário Hispano-Brasileiro d…</text>
+<text class="rot" x="129.8" y="83.0" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">UNICSUL</text>
+<text class="rot" x="-234.4" y="870.8" font-size="15.2" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">PUC-SP</text>
+<text class="rot" x="-438.8" y="203.3" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Disciplina nacional de letrament…</text>
+<text class="rot" x="-551.8" y="274.5" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Iddo Gal</text>
+<text class="rot" x="521.8" y="-751.8" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Hipótesis Alternativa</text>
+<text class="rot" x="-834.6" y="246.9" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Antonio Estepa</text>
+<text class="rot" x="262.4" y="-571.8" font-size="14.7" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Keli Cristina Conti</text>
+<text class="rot" x="177.6" y="-548.3" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Educação Matemática em Revista –…</text>
+<text class="rot" x="-1124.9" y="-407.4" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Teaching Statistics</text>
+<text class="rot" x="-169.5" y="975.2" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">UESC</text>
+<text class="rot" x="-997.2" y="-324.6" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Vic Barnett</text>
+<text class="rot" x="999.3" y="-251.2" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">1º ENCEPAI (UFPE, 2016)</text>
+<text class="rot" x="503.9" y="213.6" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">UFPA</text>
+<text class="rot" x="-726.8" y="408.3" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Joan Garfield</text>
+<text class="rot" x="16.3" y="476.6" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">REVEMAT</text>
+<text class="rot" x="-203.7" y="907.0" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Sandra Magina</text>
+<text class="rot" x="994.7" y="-71.4" font-size="15.2" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Grupo de Estudos em Raciocínio C…</text>
+<text class="rot" x="-205.2" y="845.5" font-size="14.7" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">PEA-MAT</text>
+<text class="rot" x="-147.2" y="-230.6" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Probability and Statistics Educa…</text>
+<text class="rot" x="-700.2" y="349.2" font-size="15.6" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">SERN</text>
+<text class="rot" x="770.9" y="-252.3" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Gilda Lisbôa Guimarães</text>
+<text class="rot" x="140.9" y="345.5" font-size="16.0" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Suzi Samá Pinto</text>
+<text class="rot" x="270.4" y="317.0" font-size="20.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">GT-12/SBEM</text>
+<text class="rot" x="506.8" y="-665.7" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Audy Salcedo</text>
+<text class="rot" x="-472.8" y="226.9" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">FURG</text>
+<text class="rot" x="442.3" y="-454.8" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Regina Célia Grando</text>
+<text class="rot" x="-511.2" y="-384.2" font-size="15.2" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">UFSC</text>
+<text class="rot" x="202.1" y="-631.7" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Educação Matemática em Foco</text>
+<text class="rot" x="163.1" y="160.3" font-size="17.6" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Celi Espasandin Lopes</text>
+<text class="rot" x="456.1" y="288.5" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">III Fórum do GT12 (Belém)</text>
+<text class="rot" x="67.1" y="285.7" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Caminhos da Educação Matemática …</text>
+<text class="rot" x="-36.1" y="10.4" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Rodrigo Medeiros dos Santos</text>
+<text class="rot" x="-326.3" y="-330.5" font-size="20.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Carmen Batanero</text>
+<text class="rot" x="975.7" y="32.8" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Rute Borba</text>
+<text class="rot" x="-820.7" y="322.9" font-size="14.7" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Grupo FQM-126 (Granada)</text>
+<text class="rot" x="-284.7" y="-481.3" font-size="14.7" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Lisbeth Kaiserlian Cordani</text>
+<text class="rot" x="-991.8" y="-166.7" font-size="14.7" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">UNESCO</text>
+<text class="rot" x="141.5" y="236.5" font-size="16.0" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Irene Maurício Cazorla</text>
+<text class="rot" x="-515.0" y="-457.5" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">PRESTA</text>
+<text class="rot" x="318.3" y="-413.2" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Carlos Eduardo Ferreira Monteiro</text>
+<text class="rot" x="-429.1" y="-557.0" font-size="14.7" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Clóvis Peres</text>
+<text class="rot" x="-1063.7" y="-348.9" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">TOTSAS</text>
+<text class="rot" x="-292.5" y="-403.6" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">IASI</text>
+<text class="rot" x="-385.2" y="-431.2" font-size="20.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">CIEEE 1999 (Florianópolis)</text>
+<text class="rot" x="-621.0" y="344.9" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Maxine Pfannkuch</text>
+<text class="rot" x="402.5" y="237.2" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">GEDIM-STATISTIC</text>
+<text class="rot" x="892.6" y="-117.9" font-size="16.0" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">UFPE</text>
+<text class="rot" x="-286.4" y="715.4" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Zetetiké</text>
+<text class="rot" x="417.7" y="476.1" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">UNESP Rio Claro</text>
+<text class="rot" x="-1006.7" y="-237.3" font-size="15.6" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">ISI</text>
+<text class="rot" x="376.9" y="-522.4" font-size="15.6" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Ensino em Re-Vista</text>
+<text class="rot" x="-227.8" y="-162.1" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Mary Regier</text>
+<text class="rot" x="-1174.3" y="-454.1" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Royal Statistical Society</text>
+<text class="rot" x="-879.7" y="-304.4" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Lennart Råde</text>
+<text class="rot" x="-315.9" y="793.7" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">ReBECEM</text>
+<text class="rot" x="-713.4" y="375.8" font-size="16.4" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">International Study Group for Re…</text>
+<text class="rot" x="589.2" y="-690.3" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">III CIBEM (Caracas, 1998)</text>
+<text class="rot" x="23.6" y="92.2" font-size="15.2" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">UNICAMP</text>
+<text class="rot" x="43.9" y="350.0" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">ReviSeM</text>
+<text class="rot" x="334.1" y="261.1" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">VIII SIPEM (2021)</text>
+<text class="rot" x="-298.9" y="667.8" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Ailton Paulo de Oliveira Júnior</text>
+<text class="rot" x="493.5" y="-387.5" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Revista de Educação PUC-Campinas</text>
+<text class="rot" x="-794.3" y="272.1" font-size="15.6" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Universidade de Granada</text>
+<text class="rot" x="-642.6" y="298.0" font-size="15.6" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">SERJ</text>
+<text class="rot" x="353.7" y="395.7" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">GPEE</text>
+<text class="rot" x="-292.1" y="-593.6" font-size="15.2" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">USP</text>
+<text class="rot" x="-935.1" y="-266.7" font-size="16.4" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">ICOTS-1 (Sheffield, 1982)</text>
+<text class="rot" x="-925.8" y="-107.6" font-size="13.3" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">ISLP</text>
+<text class="rot" x="-250.5" y="-271.8" font-size="19.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">IASE</text>
+<text class="rot" x="245.3" y="186.0" font-size="15.2" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Dione Lucchesi de Carvalho</text>
+<text class="rot" x="-262.2" y="819.6" font-size="16.7" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Cileda de Queiroz e Silva Coutinho</text>
+<text class="rot" x="-367.3" y="-532.2" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Pedro Morettin</text>
+<text class="rot" x="-928.7" y="-192.6" font-size="16.7" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Comitê de Educação do ISI</text>
+<text class="rot" x="320.8" y="210.1" font-size="14.1" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">SBEM</text>
+<text class="rot" x="231.7" y="372.1" font-size="15.6" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Educação Matemática Pesquisa</text>
+<text class="rot" x="-870.3" y="-147.4" font-size="11.5" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">P.C. Mahalanobis</text>
+<text class="rot" x="-398.9" y="-301.6" font-size="15.6" font-weight="500" fill="#14204A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Maria Gabriella Ottaviani</text>
+</g>
+<g class="sim-legenda">
+<circle cx="-1204.3" cy="1024.9" r="5" fill="#2F2BFF"/>
+<text class="leg" x="-1194.3" y="1028.9" font-size="12" fill="#14204A">0. CIEEE 1999 (Florianópolis), Carmen Batanero, IASE (13)</text>
+<circle cx="-572.1" cy="1024.9" r="5" fill="#00A344"/>
+<text class="leg" x="-562.1" y="1028.9" font-size="12" fill="#14204A">1. GT-12/SBEM, Celi Espasandin Lopes, Suzi Samá Pinto (20)</text>
+<circle cx="60.0" cy="1024.9" r="5" fill="#6A3BFF"/>
+<text class="leg" x="70.0" y="1028.9" font-size="12" fill="#14204A">2. International Study Grou…, Universidade de Granada, SERJ (12)</text>
+<circle cx="692.2" cy="1024.9" r="5" fill="#B45309"/>
+<text class="leg" x="702.2" y="1028.9" font-size="12" fill="#14204A">3. Comitê de Educação do ISI, ICOTS-1 (Sheffield, 1982), ISI (11)</text>
+<circle cx="-1204.3" cy="1044.9" r="5" fill="#0B1F66"/>
+<text class="leg" x="-1194.3" y="1048.9" font-size="12" fill="#14204A">4. Ensino em Re-Vista, Keli Cristina Conti, Audy Salcedo (10)</text>
+<circle cx="-572.1" cy="1044.9" r="5" fill="#0E7490"/>
+<text class="leg" x="-562.1" y="1048.9" font-size="12" fill="#14204A">5. Cileda de Queiroz e Silv…, PUC-SP, PEA-MAT (8)</text>
+<circle cx="60.0" cy="1044.9" r="5" fill="#8B5CF6"/>
+<text class="leg" x="70.0" y="1048.9" font-size="12" fill="#14204A">6. UFPE, GREF, Grupo de Estudos em Raci… (6)</text>
+</g>
+<text class="rod" x="-1209.3" y="1078.9" font-size="10.5" fill="#64748B">Como foi construída: 834 arestas (778 afirmadas, o restante incerto) extraídas de 52 documentos lidos em fichas com página; cada ligação existe porque ao menos uma fonte a afirma, sem inferência. Nós: 442 entidades reais (pessoas, instituições, eventos, grupos, periódicos, programas); os 51 nós-síntese (documentos, conceitos e agregados) foram omitidos. A figura mostra os 80 nós com 3 ou mais vizinhos distintos e 150</text>
+<text class="rod" x="-1209.3" y="1092.9" font-size="10.5" fill="#64748B">ligações (cheias: árvore de maior peso; tracejadas: demais). Tamanho do nó = número de afirmações distintas em que aparece. Blocos: agrupamento automático de Louvain; posição: layout do programa Redes, sem significado histórico. A rede mede o corpus, não a área.</text>
+</svg>

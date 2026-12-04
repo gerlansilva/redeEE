@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rede de relações da Educação Estatística (438 nós, 772 arestas)</title>
+<title>Rede de relações da Educação Estatística (493 nós, 834 arestas)</title>
 <style>
 :root{--ink:#1f2a44;--mut:#5b6478;--br:#d9531e;--ex:#2a78d6;--pt:#7a3fc4;--line:#d7dbe6;--bg:#fffaf5}
 *{box-sizing:border-box}
@@ -106,7 +106,7 @@ function refilter(refit){
 }
 function stats(){
  const claims=new Set();let p=0,m=0;pairs.forEach(q=>q.cl.forEach(e=>{claims.add(e.s.id+'|'+e.rel+'|'+e.t.id);m++;if(e.cls==='P')p++}));
- document.getElementById('stats').innerHTML=`<b>${vn.length}</b> nós · <b>${m}</b> arestas (<b>${claims.size}</b> afirmações distintas) · <b>${p}</b> pontes <span style="opacity:.8">· corpus: 438 nós, 772 arestas, 120 pontes</span>`;
+ document.getElementById('stats').innerHTML=`<b>${vn.length}</b> nós · <b>${m}</b> arestas (<b>${claims.size}</b> afirmações distintas) · <b>${p}</b> pontes <span style="opacity:.8">· corpus: 493 nós, 834 arestas, 120 pontes</span>`;
 }
 function fit(){
  if(!vn.length){draw();return}let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;vn.forEach(n=>{x0=Math.min(x0,n.x-n.r);x1=Math.max(x1,n.x+n.r+4+n.tw);y0=Math.min(y0,n.y-n.fs);y1=Math.max(y1,n.y+n.fs)});
