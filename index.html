@@ -45,14 +45,15 @@ a.nb{cursor:pointer;color:var(--ex);text-decoration:underline}
 <div id="app">
 <header>
  <h1>Rede de relações da Educação Estatística</h1>
- <div class="grp"><label class="t">Ligações:</label>
-  <button data-cls="all" class="on">todas</button><button data-cls="P">pontes exterior–Brasil</button><button data-cls="EE">exterior–exterior</button><button data-cls="BB">Brasil–Brasil</button></div>
- <div class="grp"><label class="t">Anos:</label><input type="number" id="y0" value="1880" min="1800" max="2030" step="10"> a <input type="number" id="y1" value="2026" min="1800" max="2030" step="10">
-  <label><input type="checkbox" id="undated" checked> incluir sem ano</label></div>
- <div class="grp"><label class="t">Mín. de ligações do nó:</label><input type="number" id="dg" value="3" min="1" max="40"></div>
- <div class="grp"><label><input type="checkbox" id="halo" checked> manchas dos blocos</label><label>Cores: <select id="est"><option value="bloco">por bloco (estilo da figura)</option><option value="ctx">Brasil / exterior</option></select></label><label><input type="checkbox" id="unc"> só afirmadas</label><label><input type="checkbox" id="prob"> sem identificações prováveis</label><label><input type="checkbox" id="syn"> mostrar nós-síntese</label><button id="how">Como foi construída</button></div>
  <div class="grp"><input type="text" id="q" placeholder="Buscar nó (ex.: Batanero)" list="dl"><datalist id="dl"></datalist></div>
+ <div class="grp"><label class="t">Mín. de ligações do nó:</label><input type="number" id="dg" value="3" min="1" max="40"></div>
+ <div class="grp"><button id="how">Como foi construída</button></div>
  <div id="stats"></div>
+ <div hidden>
+  <button data-cls="all" class="on">todas</button><button data-cls="P">pontes</button><button data-cls="EE">exterior–exterior</button><button data-cls="BB">Brasil–Brasil</button>
+  <input type="number" id="y0" value="1880"><input type="number" id="y1" value="2026"><input type="checkbox" id="undated" checked>
+  <input type="checkbox" id="halo" checked><select id="est"><option value="bloco">bloco</option></select><input type="checkbox" id="unc"><input type="checkbox" id="prob"><input type="checkbox" id="syn">
+ </div>
 </header>
 <div id="cv"><canvas id="c"></canvas><div id="tip"></div>
  <div id="legend">
@@ -67,8 +68,8 @@ a.nb{cursor:pointer;color:var(--ex);text-decoration:underline}
 </div>
 <script>
 (async function(){
-const D=await (await fetch('rede_data.json?v=web8')).json();
-const LAY=await (await fetch('layouts.json?v=web8')).json();
+const D=await (await fetch('rede_data.json?v=web10')).json();
+const LAY=await (await fetch('layouts.json?v=web10')).json();
 const TYPES={pessoa:'pessoa',instituicao:'instituição',evento:'evento',grupo:'grupo',documento:'documento',marco:'marco',periodico:'periódico',programa:'programa'};
 const REL=s=>s.replace(/_/g,' ');
 const nodes=D.nodes.map((n,i)=>({i,id:n[0],type:n[1],ctx:n[2],city:n[3],note:n[4],deg:n[5],syn:!!n[6],br:n[2]==='Brasil',vis:false}));
@@ -112,7 +113,7 @@ function stats(){
  document.getElementById('stats').innerHTML=`<b>${vn.length}</b> nós · <b>${m}</b> arestas (<b>${claims.size}</b> afirmações distintas) · <b>${p}</b> pontes <span style="opacity:.8">· corpus: 493 nós, 834 arestas, 120 pontes</span>`;
 }
 function extents(){
- let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;vn.forEach(n=>{const hw=Math.max(n.tw/2,n.r*R1)+4;x0=Math.min(x0,n.x-hw);x1=Math.max(x1,n.x+hw);y0=Math.min(y0,n.y-n.fs);y1=Math.max(y1,n.y+n.fs)});
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;vn.forEach(n=>{x0=Math.min(x0,n.x-n.r*R1-4);x1=Math.max(x1,n.x+n.r*R1+6+n.tw*1.15);y0=Math.min(y0,n.y-n.fs);y1=Math.max(y1,n.y+n.fs)});
  const pad=50,bot=40,k=Math.min((W-2*pad)/(x1-x0),(H-pad-bot)/(y1-y0),3);view.k=k;view.x=W/2-k*(x0+x1)/2;view.y=pad+(H-pad-bot)/2-k*(y0+y1)/2;
 }
 const LSZ=(n,k)=>Math.max(10.5,Math.min(n.fs*k*1.12,15));
@@ -208,7 +209,7 @@ function claimHTML(e,from){
 function home(){
  
  side.innerHTML=`<h2>Como usar</h2><p class="mut">Clique num nó ou numa ligação para ver <b>o que a fonte afirma</b>, o documento e a página. Cada ligação existe porque ao menos uma fonte a afirma.</p>
- <p class="mut"><b>Pontes</b> são ligações em que exatamente um dos lados tem contexto Brasil (120 no total). Use o botão <i>pontes exterior–Brasil</i> para ver só elas e reduza o <i>mín. de ligações</i> para 1 para ver todos os nós.</p>
+ <p class="mut"><b>Pontes</b> são ligações em que exatamente um dos lados tem contexto Brasil (120 no total). Reduza o <i>mín. de ligações</i> para 1 para ver todos os nós, ou busque um nó pelo nome.</p>
  <div class="note"><b>Leitura com cuidado.</b> A rede mede o corpus, não a área: cerca de 21% das arestas (47,6% das exterior–exterior) vêm de textos de Batanero, e o acervo do CIEEE 1999 lista cada apoio e cada membro da comissão. Direção da aresta não é direção de influência, e quantidade de arestas não mede importância.</div>
  <h2 style="margin-top:16px">Maiores nós (na vista atual)</h2>${[...vn].sort((a,b)=>b.d-a.d).slice(0,12).map(n=>`<div class="claim" style="padding:5px 0"><a class="nb" data-n="${esc(n.id)}">${esc(n.id)}</a> <span class="mut">· ${n.d}</span></div>`).join('')}`;
  bindLinks();
