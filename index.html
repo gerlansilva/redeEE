@@ -67,8 +67,8 @@ a.nb{cursor:pointer;color:var(--ex);text-decoration:underline}
 </div>
 <script>
 (async function(){
-const D=await (await fetch('rede_data.json?v=web6')).json();
-const LAY=await (await fetch('layouts.json?v=web6')).json();
+const D=await (await fetch('rede_data.json?v=web8')).json();
+const LAY=await (await fetch('layouts.json?v=web8')).json();
 const TYPES={pessoa:'pessoa',instituicao:'instituição',evento:'evento',grupo:'grupo',documento:'documento',marco:'marco',periodico:'periódico',programa:'programa'};
 const REL=s=>s.replace(/_/g,' ');
 const nodes=D.nodes.map((n,i)=>({i,id:n[0],type:n[1],ctx:n[2],city:n[3],note:n[4],deg:n[5],syn:!!n[6],br:n[2]==='Brasil',vis:false}));
@@ -111,9 +111,35 @@ function stats(){
  const claims=new Set();let p=0,m=0;pairs.forEach(q=>q.cl.forEach(e=>{claims.add(e.s.id+'|'+e.rel+'|'+e.t.id);m++;if(e.cls==='P')p++}));
  document.getElementById('stats').innerHTML=`<b>${vn.length}</b> nós · <b>${m}</b> arestas (<b>${claims.size}</b> afirmações distintas) · <b>${p}</b> pontes <span style="opacity:.8">· corpus: 493 nós, 834 arestas, 120 pontes</span>`;
 }
+function extents(){
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;vn.forEach(n=>{const hw=Math.max(n.tw/2,n.r*R1)+4;x0=Math.min(x0,n.x-hw);x1=Math.max(x1,n.x+hw);y0=Math.min(y0,n.y-n.fs);y1=Math.max(y1,n.y+n.fs)});
+ const pad=50,bot=40,k=Math.min((W-2*pad)/(x1-x0),(H-pad-bot)/(y1-y0),3);view.k=k;view.x=W/2-k*(x0+x1)/2;view.y=pad+(H-pad-bot)/2-k*(y0+y1)/2;
+}
+const LSZ=(n,k)=>Math.max(10.5,Math.min(n.fs*k*1.12,15));
+function relaxPx(){
+ // aproxima os blocos e separa, em pixels da tela, círculos e rótulos (tamanho real da janela)
+ let cx=0,cy=0;vn.forEach(n=>{cx+=n.x;cy+=n.y});cx/=vn.length;cy/=vn.length;
+ vn.forEach(n=>{n.x=cx+(n.x-cx)*.92;n.y=cy+(n.y-cy)*.92});
+ const N=vn.length,maxp=N>200?80:250;
+ for(let rep=0;rep<6;rep++){
+  extents();const k=view.k;
+  const wd=vn.map(n=>LK.pos[n.id][6].length*LSZ(n,k)*.55),rp=vn.map(n=>Math.max(n.r*R1*k,3.5));
+  const off=wd.map(w=>(w+4)/2);                                   // rótulo à direita do círculo: caixa deslocada
+  const hw=vn.map((n,a)=>(2*rp[a]+4+wd[a])/2+4);
+  const hh=vn.map((n,a)=>Math.max(LSZ(n,k)*.65,rp[a])+3);
+  let moved=false;
+  for(let it=0;it<maxp;it++){let mv=false;
+   for(let a=0;a<N;a++)for(let b=a+1;b<N;b++){const A=vn[a],B=vn[b];
+    const dx=(B.x-A.x)*k+off[b]-off[a],dy=(B.y-A.y)*k,ox=hw[a]+hw[b]-Math.abs(dx),oy=hh[a]+hh[b]-Math.abs(dy);
+    if(ox>0&&oy>0){mv=true;moved=true;
+     if(oy<=ox*.6){const s=(dy>=0?1:-1)*(oy/2+.5)/k;A.y-=s;B.y+=s}else{const s=(dx>=0?1:-1)*(ox/2+.5)*.6/k;A.x-=s;B.x+=s}}}
+   if(!mv)break}
+  if(!moved)break}
+}
 function fit(){
- if(!vn.length){draw();return}let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;vn.forEach(n=>{const hw=Math.max(n.tw/2,n.r*R1)+4;x0=Math.min(x0,n.x-hw);x1=Math.max(x1,n.x+hw);y0=Math.min(y0,n.y-n.fs);y1=Math.max(y1,n.y+n.fs)});
- const pad=50,bot=40,k=Math.min((W-2*pad)/(x1-x0),(H-pad-bot)/(y1-y0),3);view.k=k;view.x=W/2-k*(x0+x1)/2;view.y=pad+(H-pad-bot)/2-k*(y0+y1)/2;draw();
+ if(!vn.length){draw();return}
+ if(vn.length>1&&!S.ego)relaxPx();
+ extents();draw();
 }
 const COL={P:'#7a3fc4',EE:'#8d99b3',BB:'#e19a77'};
 const R1=1.7;                                   // círculo desenhado = raio do layout × 1,7 (como na figura do capítulo)
@@ -143,17 +169,17 @@ function draw(){
  ctx.setLineDash([]);ctx.globalAlpha=1;
  for(const p of pairs){if(!p.conf)continue;if(fs&&!(p.a===F||p.b===F))continue;ctx.fillStyle='#c0261d';ctx.beginPath();ctx.arc((sx(p.a.x)+sx(p.b.x))/2,(sy(p.a.y)+sy(p.b.y))/2,2.8,0,6.3);ctx.fill()}
  for(const n of [...vn].sort((a,b)=>b.d-a.d)){          // maiores atrás, menores por cima
-  const dim=fs&&!fs.has(n);const rr=n.r*R1*k,cc=B?TINTA[n.com%TINTA.length]:(n.br?'#d9531e':'#2a78d6');ctx.globalAlpha=dim?.15:(B?.78:1);
+  const dim=fs&&!fs.has(n);const rr=Math.max(n.r*R1*k,3.5),cc=B?TINTA[n.com%TINTA.length]:(n.br?'#d9531e':'#2a78d6');ctx.globalAlpha=dim?.15:(B?.78:1);
   if(n.syn){ctx.globalAlpha=dim?.18:1;ctx.fillStyle='#fff';ctx.fillRect(sx(n.x)-rr,sy(n.y)-rr,2*rr,2*rr);ctx.lineWidth=2.2;ctx.strokeStyle=n===S.sel?'#1f2a44':cc;ctx.strokeRect(sx(n.x)-rr,sy(n.y)-rr,2*rr,2*rr)}
   else{ctx.beginPath();ctx.arc(sx(n.x),sy(n.y),rr,0,6.3);ctx.fillStyle=cc;ctx.fill();ctx.globalAlpha=dim?.18:1;ctx.lineWidth=n===S.sel?3:(B?1:1.5);ctx.strokeStyle=n===S.sel?'#1f2a44':'#fff';ctx.stroke()}
  }
  ctx.globalAlpha=1;ctx.textBaseline='middle';ctx.lineJoin='round';
  const placed=[];const ord=[...vn].sort((x,y)=>((y===S.sel)-(x===S.sel))||((y===S.hover)-(x===S.hover))||(y.d-x.d));
  for(const n of ord){
-  const isF=fs&&fs.has(n);if(fs&&!isF)continue;const sz=Math.max(n.fs*k*1.12,n===S.sel?12:8);
+  const isF=fs&&fs.has(n);if(fs&&!isF)continue;const sz=Math.max(LSZ(n,k),n===S.sel?12:0);
   if(sx(n.x)<-50||sx(n.x)>W+50||sy(n.y)<-20||sy(n.y)>H+20)continue;
-  ctx.font=(n===S.sel?'700 ':'500 ')+sz+'px Inter,Arial';const t=LK.pos[n.id][6];const w=ctx.measureText(t).width;const y=sy(n.y),rr=n.r*R1*k+4;
-  const opts=[[sx(n.x),'center'],[sx(n.x)+rr,'left'],[sx(n.x)-rr,'right']];
+  ctx.font=(n===S.sel?'700 ':'500 ')+sz+'px Inter,Arial';const t=LK.pos[n.id][6];const w=ctx.measureText(t).width;const y=sy(n.y),rr=Math.max(n.r*R1*k,3.5)+4;
+  const opts=[[sx(n.x)+rr,'left'],[sx(n.x)-rr,'right'],[sx(n.x),'center']];
   for(const [x,al] of opts){
    const bx=al==='center'?[x-w/2-2,y-sz*.6,x+w/2+2,y+sz*.6]:al==='left'?[x-2,y-sz*.6,x+w+2,y+sz*.6]:[x-w-2,y-sz*.6,x+2,y+sz*.6];
    if(placed.some(q=>!(bx[2]<q[0]||bx[0]>q[2]||bx[3]<q[1]||bx[1]>q[3])))continue;
